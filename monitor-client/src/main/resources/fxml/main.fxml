@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import com.pulsemonitor.client.view.SegmentedControl?>
+<?import com.pulsemonitor.client.view.ToastPane?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioMenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:id="root"
+            styleClass="main-window" fx:controller="com.pulsemonitor.client.controller.MainController">
+    <fx:define>
+        <ToggleGroup fx:id="themeGroup"/>
+    </fx:define>
+    <top>
+        <VBox>
+            <MenuBar fx:id="menuBar">
+                <Menu text="View">
+                    <MenuItem text="Refresh Now" accelerator="Shortcut+R" onAction="#onRefresh"/>
+                    <MenuItem text="Search" accelerator="Shortcut+F" onAction="#onSearch"/>
+                    <SeparatorMenuItem/>
+                    <RadioMenuItem fx:id="lightItem" text="Light Theme" toggleGroup="$themeGroup" onAction="#onLight"/>
+                    <RadioMenuItem fx:id="darkItem" text="Dark Theme" toggleGroup="$themeGroup" onAction="#onDark"/>
+                </Menu>
+            </MenuBar>
+            <HBox styleClass="toolbar">
+                <HBox styleClass="toolbar-side" HBox.hgrow="ALWAYS">
+                    <Button fx:id="quitButton" styleClass="tool-button" onAction="#onQuit" focusTraversable="false">
+                        <graphic><Region styleClass="quit-icon"/></graphic>
+                        <tooltip><Tooltip text="Quit the selected process"/></tooltip>
+                    </Button>
+                    <Button fx:id="infoButton" styleClass="tool-button" onAction="#onInfo" focusTraversable="false">
+                        <graphic><Region styleClass="info-icon"/></graphic>
+                        <tooltip><Tooltip text="Show details of the selected process"/></tooltip>
+                    </Button>
+                    <Label fx:id="titleLabel" styleClass="window-title"/>
+                </HBox>
+                <SegmentedControl fx:id="tabs"/>
+                <HBox styleClass="toolbar-side, toolbar-right" HBox.hgrow="ALWAYS">
+                    <HBox fx:id="searchBox" styleClass="search-box">
+                        <Region styleClass="search-icon"/>
+                        <TextField fx:id="searchField" promptText="Search" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </HBox>
+            </HBox>
+            <Label fx:id="banner" styleClass="banner" maxWidth="Infinity"/>
+        </VBox>
+    </top>
+    <center>
+        <StackPane>
+        <SplitPane dividerPositions="0.21">
+            <fx:include source="sidebar.fxml" SplitPane.resizableWithParent="false"/>
+            <BorderPane>
+                <center>
+                    <StackPane>
+                        <fx:include fx:id="processTable" source="process-table.fxml"/>
+                        <fx:include fx:id="networkTable" source="network-table.fxml"/>
+                        <fx:include fx:id="historyView" source="history.fxml"/>
+                        <fx:include fx:id="alertsTable" source="alerts.fxml"/>
+                    </StackPane>
+                </center>
+                <bottom>
+                    <StackPane fx:id="bottomPanels" prefHeight="150" minHeight="150" maxHeight="150">
+                        <fx:include fx:id="cpuPanel" source="cpu-panel.fxml"/>
+                        <fx:include fx:id="memoryPanel" source="memory-panel.fxml"/>
+                        <fx:include fx:id="diskPanel" source="disk-panel.fxml"/>
+                        <fx:include fx:id="networkPanel" source="network-panel.fxml"/>
+                    </StackPane>
+                </bottom>
+            </BorderPane>
+        </SplitPane>
+        <ToastPane fx:id="toasts" maxWidth="320" StackPane.alignment="BOTTOM_RIGHT"/>
+        </StackPane>
+    </center>
+</BorderPane>

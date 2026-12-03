@@ -1,0 +1,29 @@
+# One place for every library version used by the four modules.
+[versions]
+oshi = "7.8.1"
+jackson = "2.23.0"
+hikari = "7.1.0"
+flyway = "13.13.0"
+postgresql = "42.7.15"
+slf4j = "2.0.20"
+logback = "1.6.8"
+junit = "5.14.5"
+testcontainers = "2.0.5"
+
+[libraries]
+oshi = { module = "com.github.oshi:oshi-core", version.ref = "oshi" }
+jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
+jackson-jsr310 = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jsr310", version.ref = "jackson" }
+hikari = { module = "com.zaxxer:HikariCP", version.ref = "hikari" }
+flyway-core = { module = "org.flywaydb:flyway-core", version.ref = "flyway" }
+flyway-postgresql = { module = "org.flywaydb:flyway-database-postgresql", version.ref = "flyway" }
+postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+logback = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgresql", version.ref = "testcontainers" }
+
+[plugins]
+javafx = { id = "org.openjfx.javafxplugin", version = "0.1.0" }

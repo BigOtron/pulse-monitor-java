@@ -1,0 +1,20 @@
+/* Colours of the light theme. The names are the same as in dark.css. */
+.root {
+    -pm-window: #ffffff;
+    -pm-toolbar: #ececec;
+    -pm-sidebar: #f3f3f5;
+    -pm-border: #d4d4d8;
+    -pm-text: #1d1d1f;
+    -pm-text-soft: #6e6e73;
+    -pm-row-odd: #f5f5f7;
+    -pm-accent: #0a64d8;
+    -pm-accent-text: #ffffff;
+    -pm-control: #ffffff;
+    -pm-control-track: #dedee2;
+    -pm-blue: #1f7ae0;
+    -pm-red: #d9363e;
+    -pm-green: #2a9d4a;
+    -pm-banner: #fff3c4;
+    -pm-banner-text: #5c4400;
+    -pm-offline: #a6a6ad;
+}

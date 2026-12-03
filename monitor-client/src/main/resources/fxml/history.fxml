@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" styleClass="history"
+      fx:controller="com.pulsemonitor.client.controller.HistoryController">
+    <HBox styleClass="history-bar">
+        <Label text="Show"/>
+        <ComboBox fx:id="metricBox" prefWidth="170"/>
+        <Label text="of the last"/>
+        <ComboBox fx:id="rangeBox" prefWidth="120"/>
+        <Button text="Reload" onAction="#onReload"/>
+        <Label fx:id="statusLabel" styleClass="panel-label"/>
+    </HBox>
+    <LineChart fx:id="chart" animated="false" createSymbols="false" VBox.vgrow="ALWAYS" styleClass="history-chart">
+        <xAxis><NumberAxis fx:id="timeAxis" autoRanging="false" minorTickVisible="false"/></xAxis>
+        <yAxis><NumberAxis fx:id="valueAxis" forceZeroInRange="true" minorTickVisible="false"/></yAxis>
+    </LineChart>
+    <Label styleClass="section-title" text="Top processes in this period"/>
+    <TableView fx:id="topTable" prefHeight="240" minHeight="140">
+        <placeholder><Label text="Nothing to show"/></placeholder>
+    </TableView>
+</VBox>

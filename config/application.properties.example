@@ -1,0 +1,22 @@
+# Copy this file to config/application.properties and change what you need.
+# All three programs read it. Command-line arguments (--key value) win over this file.
+
+# Where agents and clients find the server.
+server.host=localhost
+server.port=9090
+
+# Network address the server listens on. 127.0.0.1 = this computer only.
+# Use 0.0.0.0 for several computers. The server then refuses to start with the demo token.
+server.bind=127.0.0.1
+
+# Shared secret. Must be the same for the server, all agents and all clients.
+auth.token=change-me
+
+# Database (server only).
+db.url=jdbc:postgresql://localhost:5433/pulsemonitor
+db.user=pulse
+db.password=change-me
+
+# Agent: time between two samples. Server: days to keep samples.
+sample.interval.ms=1000
+retention.days=2

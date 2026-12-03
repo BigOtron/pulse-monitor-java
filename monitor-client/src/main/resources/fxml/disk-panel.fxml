@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import com.pulsemonitor.client.view.LiveAreaChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:id="panel"
+      styleClass="bottom-panel" fx:controller="com.pulsemonitor.client.controller.DiskPanelController">
+    <GridPane styleClass="panel-box" hgap="12" vgap="4">
+        <Label styleClass="panel-label" text="Reads/s:" GridPane.rowIndex="0"/>
+        <Label styleClass="panel-value" userData="DISK_READS" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label styleClass="panel-label" text="Writes/s:" GridPane.rowIndex="1"/>
+        <Label styleClass="panel-value" userData="DISK_WRITES" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label styleClass="panel-label" text="Read/s:" GridPane.rowIndex="2"/>
+        <Label styleClass="panel-value, blue" userData="DISK_READ_RATE" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label styleClass="panel-label" text="Written/s:" GridPane.rowIndex="3"/>
+        <Label styleClass="panel-value, red" userData="DISK_WRITE_RATE" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+    </GridPane>
+    <VBox styleClass="panel-chart" HBox.hgrow="ALWAYS">
+        <Label styleClass="panel-title" text="DISK DATA"/>
+        <LiveAreaChart fx:id="chart" VBox.vgrow="ALWAYS" percent="false"/>
+    </VBox>
+    <GridPane styleClass="panel-box" hgap="12" vgap="4">
+        <Label styleClass="panel-label" text="Data read:" GridPane.rowIndex="0"/>
+        <Label styleClass="panel-value" userData="DISK_READ_TOTAL" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label styleClass="panel-label" text="Data written:" GridPane.rowIndex="1"/>
+        <Label styleClass="panel-value" userData="DISK_WRITTEN_TOTAL" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+    </GridPane>
+</HBox>

@@ -1,0 +1,8 @@
+.gradle/
+build/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+# Real settings may contain secrets. Only the .example file is shared.
+config/application.properties

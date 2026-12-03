@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import com.pulsemonitor.client.view.LiveAreaChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:id="panel"
+      styleClass="bottom-panel" fx:controller="com.pulsemonitor.client.controller.CpuPanelController">
+    <GridPane styleClass="panel-box" hgap="12" vgap="4">
+        <Label styleClass="panel-label" text="System:" GridPane.rowIndex="0"/>
+        <Label styleClass="panel-value, red" userData="CPU_SYSTEM" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label styleClass="panel-label" text="User:" GridPane.rowIndex="1"/>
+        <Label styleClass="panel-value, blue" userData="CPU_USER" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label styleClass="panel-label" text="Idle:" GridPane.rowIndex="2"/>
+        <Label styleClass="panel-value" userData="CPU_IDLE" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    </GridPane>
+    <VBox styleClass="panel-chart" HBox.hgrow="ALWAYS">
+        <Label styleClass="panel-title" text="CPU LOAD"/>
+        <LiveAreaChart fx:id="chart" VBox.vgrow="ALWAYS"/>
+    </VBox>
+    <GridPane styleClass="panel-box" hgap="12" vgap="4">
+        <Label styleClass="panel-label" text="Threads:" GridPane.rowIndex="0"/>
+        <Label styleClass="panel-value" userData="THREADS" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label styleClass="panel-label" text="Processes:" GridPane.rowIndex="1"/>
+        <Label styleClass="panel-value" userData="PROCESSES" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+    </GridPane>
+</HBox>

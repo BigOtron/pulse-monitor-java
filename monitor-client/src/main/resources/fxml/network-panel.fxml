@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import com.pulsemonitor.client.view.LiveAreaChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:id="panel"
+      styleClass="bottom-panel" fx:controller="com.pulsemonitor.client.controller.NetworkPanelController">
+    <GridPane styleClass="panel-box" hgap="12" vgap="4">
+        <Label styleClass="panel-label" text="Packets in/s:" GridPane.rowIndex="0"/>
+        <Label styleClass="panel-value" userData="PACKETS_IN" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label styleClass="panel-label" text="Packets out/s:" GridPane.rowIndex="1"/>
+        <Label styleClass="panel-value" userData="PACKETS_OUT" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label styleClass="panel-label" text="Received/s:" GridPane.rowIndex="2"/>
+        <Label styleClass="panel-value, blue" userData="NETWORK_IN_RATE" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label styleClass="panel-label" text="Sent/s:" GridPane.rowIndex="3"/>
+        <Label styleClass="panel-value, red" userData="NETWORK_OUT_RATE" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+    </GridPane>
+    <VBox styleClass="panel-chart" HBox.hgrow="ALWAYS">
+        <Label styleClass="panel-title" text="NETWORK DATA"/>
+        <LiveAreaChart fx:id="chart" VBox.vgrow="ALWAYS" percent="false"/>
+    </VBox>
+    <GridPane styleClass="panel-box" hgap="12" vgap="4">
+        <Label styleClass="panel-label" text="Data received:" GridPane.rowIndex="0"/>
+        <Label styleClass="panel-value" userData="NETWORK_IN_TOTAL" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label styleClass="panel-label" text="Data sent:" GridPane.rowIndex="1"/>
+        <Label styleClass="panel-value" userData="NETWORK_OUT_TOTAL" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+    </GridPane>
+</HBox>

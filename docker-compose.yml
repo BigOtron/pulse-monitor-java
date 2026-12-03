@@ -1,0 +1,22 @@
+# PostgreSQL for the server. Port 5433 is used so it does not clash with a local PostgreSQL on 5432.
+# It listens on this computer only.
+name: pulse-monitor
+services:
+  postgres:
+    image: postgres:16
+    container_name: pulse-postgres
+    environment:
+      POSTGRES_DB: ${PULSE_DB_NAME:-pulsemonitor}
+      POSTGRES_USER: ${PULSE_DB_USER:-pulse}
+      POSTGRES_PASSWORD: ${PULSE_DB_PASSWORD:-pulse-demo}
+    ports:
+      - "127.0.0.1:${PULSE_DB_PORT:-5433}:5432"
+    volumes:
+      - pulse-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PULSE_DB_USER:-pulse} -d ${PULSE_DB_NAME:-pulsemonitor}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  pulse-data:

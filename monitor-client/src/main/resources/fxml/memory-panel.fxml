@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import com.pulsemonitor.client.view.LiveAreaChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:id="panel"
+      styleClass="bottom-panel" fx:controller="com.pulsemonitor.client.controller.MemoryPanelController">
+    <GridPane styleClass="panel-box" hgap="12" vgap="4">
+        <Label styleClass="panel-label" text="Memory Pressure:" GridPane.rowIndex="0"/>
+        <Label styleClass="panel-value, green" userData="MEMORY_PERCENT" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+    </GridPane>
+    <VBox styleClass="panel-chart" HBox.hgrow="ALWAYS">
+        <Label styleClass="panel-title" text="MEMORY PRESSURE (USED / TOTAL)"/>
+        <LiveAreaChart fx:id="chart" VBox.vgrow="ALWAYS" styleClass="memory-chart"/>
+    </VBox>
+    <GridPane styleClass="panel-box" hgap="12" vgap="4">
+        <Label styleClass="panel-label" text="Physical Memory:" GridPane.rowIndex="0"/>
+        <Label styleClass="panel-value" userData="MEMORY_TOTAL" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label styleClass="panel-label" text="Memory Used:" GridPane.rowIndex="1"/>
+        <Label styleClass="panel-value" userData="MEMORY_USED" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label styleClass="panel-label" text="Cached Files:" GridPane.rowIndex="2"/>
+        <Label styleClass="panel-value" userData="MEMORY_CACHED" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label styleClass="panel-label" text="Swap Used:" GridPane.rowIndex="3"/>
+        <Label styleClass="panel-value" userData="SWAP_USED" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+    </GridPane>
+</HBox>
