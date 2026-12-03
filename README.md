@@ -64,16 +64,73 @@ The scripts need Java 21 (set `JAVA_HOME`). Start them in the project folder.
 
 ## Use several laptops
 
-The demo token is public, so with it the server accepts connections from its own laptop only.
+Each laptop runs an agent that connects to one server. The client then shows the processes of all of them.
 
-1. On **every** laptop, copy `config/application.properties.example` to `config/application.properties`.
-2. Set the same secret `auth.token` everywhere.
-3. On the server's laptop, set `server.bind=0.0.0.0` and the database password. For the Docker database that is `pulse-demo`, unless you changed it.
-4. On the other laptops, set `server.host` to the server's IP address.
+The demo token is public, so with it the server accepts connections from its own laptop only. For several laptops you need your own token.
 
-**Be careful:** the token keeps strangers out, but the traffic is not encrypted. Anyone who has the token can quit processes on every monitored laptop.
+### 1. On the server's laptop
 
-**Keep the token in the file.** Do not type `--auth.token` on the command line: other users of that computer can read it in the process list, and it appears in PulseMonitor's own info dialog.
+1. Make a secret token (on Windows, make up a long random text instead):
+   ```bash
+   openssl rand -hex 16
+   ```
+2. Find the laptop's IP address. On macOS (Wi-Fi):
+   ```bash
+   ipconfig getifaddr en0
+   ```
+   On Linux use `hostname -I`, on Windows `ipconfig`.
+3. Create the file `config/application.properties` with these two lines:
+   ```properties
+   auth.token=PASTE-YOUR-TOKEN
+   server.bind=0.0.0.0
+   ```
+4. Start the database and the server as usual. If the system asks whether Java may accept incoming connections, allow it.
+
+Agents and clients on this laptop read the same file and need no other change.
+
+### 2. On every other laptop
+
+Docker is not needed here.
+
+1. Clone the project.
+2. Create `config/application.properties` with the same token and the server's IP address:
+   ```properties
+   auth.token=PASTE-THE-SAME-TOKEN
+   server.host=SERVER-IP-ADDRESS
+   ```
+3. Start an agent with **its own name**:
+   ```bash
+   ./gradlew :monitor-agent:run --args="--name anna-laptop"
+   ```
+
+### 3. See all laptops
+
+Start the client on any of the laptops. Every agent appears on the left with a green dot. Click one to see its processes.
+
+### If a laptop does not connect
+
+On that laptop (macOS or Linux), check if it can reach the server:
+
+```bash
+nc -vz SERVER-IP-ADDRESS 9090
+```
+
+| Problem | Try this |
+|---|---|
+| No answer | Check that the server is running and that its firewall allows Java |
+| Still no answer | University Wi-Fi often blocks laptops from reaching each other. Try a phone hotspot. |
+| "Sign-in refused" | The tokens are different |
+| "Another agent signed in with the name ..." | Two agents have the same `--name` |
+| The server refuses to start | The token is still `demo-token` or `change-me` |
+
+### Be careful
+
+- **Ask every owner first.** Everyone with the token can see that laptop's processes and their command lines, which can contain passwords.
+- **Quitting is real.** Everyone with the token can also quit programs there, and unsaved work is lost.
+- **Use a network you trust.** The traffic is not encrypted, so others on the network could read the token and the data.
+- **Keep the token in the file.** Do not type `--auth.token` on the command line: other users of that computer can read it in the process list, and it appears in PulseMonitor's own info dialog.
+- **Never put the token into Git.** Git ignores `config/application.properties`.
+- **Afterwards,** stop the server and remove the `server.bind` line. Then only the server's own laptop can connect again.
 
 ## Settings
 
@@ -117,6 +174,7 @@ Database tests start a throw-away PostgreSQL in Docker. Without Docker they are 
 | macOS (Apple M1 Pro) | Everything |
 | Linux (Ubuntu 26.04 in Docker, ARM) | Server and agent. The window was not tested. |
 | Windows | Not tested yet, see the checklist below |
+| Several computers | Separate Linux containers on one network. Real laptops were not tested. |
 
 ## Documents
 
